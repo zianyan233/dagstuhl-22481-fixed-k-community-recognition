@@ -1,0 +1,29 @@
+$ sh verify.sh
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Community.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.cores' does not depend on any axioms
+'Community.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.excludeLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.andVote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.tieA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.smallPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.oppositePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.Lift.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.Lift.separate' does not depend on any axioms
+'Community.Lift.noCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Community.Lift.extend' depends on axioms: [propext]
+Canonical partitions: 834 valid: 355 invalid: 479
+Gate count checks: 584497
+exit=0

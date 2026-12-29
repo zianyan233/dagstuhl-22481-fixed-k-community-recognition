@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\title{Recognizing communities is NP-complete\\for every fixed number of groups\\
+\large A reduction without a balance condition}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A vertex compares the fraction of its acquaintances among the other members
+of its own group with the corresponding fraction in each other group.
+We prove NP-completeness of deciding whether a graph can be divided into
+exactly $k$ groups of size at least two with every vertex satisfied,
+for each fixed $k\ge 2$. No sizes are
+prescribed. In the reduction, two dense subgraphs force a split and a
+single missing adjacency selects its orientation. For the two-group case, a set of vertices sensitive
+to the difference in group sizes limits that difference to two. Edge tests
+then certify a clique by a one-sided count, even though they are not forced
+to report every edge of the clique. For larger $k$, private leaves
+and centers force all but two groups without disturbing the original
+comparisons.
+\end{abstract}
+
+\section{Question and notation}
+Jan Arne Telle's open problem in Dagstuhl Seminar 22481, \S4.4,
+p.~122 \cite{telle}, asks for the complexity of deciding the existence of a
+$k$-community for fixed $k\ge2$. We answer it for every fixed $k\ge 2$. Each group has at least
+two members. Every vertex compares its internal neighbor fraction
+(excluding itself from the denominator) to the fraction in each other
+group separately; ties are allowed. We start with the case $k=2$. In a finite simple undirected graph, write $d_S(v)=|N(v)\cap S|$.
+For a partition into $A,B$ with $a=|A|, b=|B|$ both at least two,
+a vertex in $B$ must satisfy
+\begin{equation}\label{ineq}
+ \frac{d_B(v)}{b-1}\ \ge\ \frac{d_A(v)}{a}.
+\end{equation}
+Swap the letters for vertices in $A$. We call such a partition valid if
+all vertices satisfy their inequalities.
+\begin{theorem}
+Deciding whether a valid partition exists is NP-complete, even on
+connected input graphs. On the instances in the reduction every valid
+partition has part sizes differing by exactly two.
+\end{theorem}
+Balanced recognition was already known to be hard \cite{bcp}; hardness
+with a prescribed size need not imply hardness here. We use the leaf and
+almost universal vertex idea of Bazgan, Chleb\'ikov\'a and Dallard
+\cite{bcd}, who constructed graphs without two proportionally dense parts.
+We do not allow singleton parts. Baghirova et al.\ \cite{bdrs}
+discuss the general decision question and special classes.
+Neither connectivity of the parts nor a restriction on their relative
+sizes is used below. The final reduction increases the number of groups.
+
+Put $n=a+b-1$, $D=b-a$, $h=d_B(v)-d_A(v)$ and $p=d(v)/n$.
+Clearing denominators gives
+\begin{equation}\label{sign}
+ v\in B:\quad h\ge p(D-1),\qquad
+ v\in A:\quad h\le p(D+1).
+\end{equation}
+Equivalently a vertex in $B$ needs $n d_B(v)\ge (b-1)d(v)$;
+one in $A$ needs $n d_B(v)\le b d(v)$.
+Two vertices with identical closed neighborhoods other than the whole
+graph cannot split. Indeed, if their common closed neighborhood meets
+$A,B$ in $i,j$ vertices, a split gives
+$(i-1)b\ge j(a-1)$ and $(j-1)a\ge i(b-1)$.
+Adding gives $i+j\ge a+b$, impossible.
+
+\section{Construction}
+Start with a graph $H$ on $m$ vertices, $m$ even and at least four,
+and ask for a clique of size $m/2$. This restriction of \textsc{Clique}
+is NP-hard \cite{karp}: on an $s$-vertex instance with target
+$2\le k\le s$, add $s$ vertices forming a clique joined to all original
+vertices, then $2k$ isolated vertices. A clique of size $s+k$ in the
+result needs at least $k$ original vertices and conversely. Set
+\[
+ E=|E(H)|,\qquad T=\binom{m/2}{2},\qquad c=2E-4T+1.
+\]
+We use $f=2E+|c|$ counting vertices and $t=m(f+1)$ control vertices,
+collectively called gates. Let
+\[
+ g=f+t,\quad L=100(m+g+1),\quad R=3+mL+g,\quad M=1000(R+5).
+\]
+Here $f,g$ are odd, $t>f$, and $R$ is even. The graph has $20M+R$
+vertices. The following list specifies all edges; unspecified pairs
+are nonedges.
+
+\paragraph{Cores.}
+Core 0 is a clique with a block $I_0$ of size $4M$ and a block $P_0$
+of size $6M$. Core 1 has blocks $I_1,U,V$ of sizes $4M,3M,3M$.
+It is complete except for all pairs between $U$ and $V$. Write
+$P_1=U\cup V$ and $P=P_0\cup P_1$. There are no edges between cores.
+Distinguish $u\in P_0$ and $v\in U$.
+
+\paragraph{Three special vertices.}
+The vertex $z$ is a leaf at $y$. The vertex $w$ is adjacent to every
+other vertex except $z$. The nonneighbors of $y$ other than itself are
+exactly $I_0\cup I_1\cup\{u\}$. Thus $w,y$ are adjacent and both
+see every gate and every module vertex.
+
+\paragraph{Modules.}
+For each vertex $i$ of $H$ make a clique $Q_i$ of size $L$ with one
+port $q_i$. Join every module vertex to all of $P$ and none of
+$I_0\cup I_1$. Distinct modules have no edges between them.
+
+\paragraph{Gates.}
+All gates form an independent set. Their neighbors apart from $w,y$
+are specified in the table. Repeated rows mean distinct vertices with
+the indicated neighbors, not parallel edges.
+\begin{center}
+\begin{tabular}{lll}
+type & multiplicity & other neighbors\\ \hline
+control for $i$ & $f+1$ per $i$ & $P$ and $q_i$\\
+edge $ij$ & two per $ij\in E(H)$ & $P\setminus\{v\}$ and $q_i,q_j$\\
+constant, if $c>0$ & $c$ & $P\setminus\{u\}$\\
+constant, if $c<0$ & $-c$ & $P\setminus\{v\}$
+\end{tabular}
+\end{center}
+In particular $11/20<p<1$ for every gate and every module vertex:
+their degrees lie between $12M$ and $12M+R$.
+The construction is polynomial and connected via $w,y$.
+
+\section{Separating the cores}
+Suppose a valid partition exists. Label the part containing $z$ by $B$.
+Necessarily $y\in B$ by the leaf condition, and $w\in A$ since otherwise
+its outside fraction would be one and its inside fraction strictly smaller.
+\begin{lemma}\label{cores}
+The cores lie entirely on opposite sides. Moreover $D\ge0$; if $D\le2$
+then core 0 lies in $A$ and core 1 in $B$.
+\end{lemma}
+\begin{proof}
+Set aside $u,v$ and call the other core vertices ordinary. Within
+each of the five blocks the ordinary vertices have identical closed
+neighborhoods in the full graph and none is universal. Use their common
+side as the nominal side of the full block. Let $i,j,k,l,r$ be the indicators of nominal
+membership in $B$ in order $I_0,P_0,I_1,U,V$. Put
+\[
+ X=4i+6j,\quad Y=4k+3l+3r,\quad S=X+Y .
+\]
+For an ordinary vertex in a block the nominal numbers, in units of $M$,
+of neighbors in $B$ and total neighbors, respectively, are
+\[
+ (x,d)=(X,10),(X,10),(Y,10),(Y-3r,7),(Y-3l,7)
+\]
+in the same order. For a block assigned to $B$ we must have
+$20x\ge dS$, and for one assigned to $A$ we need $20x\le dS$.
+Indeed, in $n d_B$ and $(b-1)d(v)$ or $b d(v)$ each factor differs
+from its nominal value by at most $R+5$: count the outside vertices,
+the two exceptions and self-exclusion. Each product differs by at most
+$40M(R+5)+(R+5)^2$. The combined error is less than $M^2$, so a
+strict integer discrepancy in the wrong direction is impossible.
+
+Here is the small case check. If $i\ne j$, both signs force $X=Y$,
+so $Y$ is 4 or 6. For 4 only $I_1$ is in $B$, and for 6 only $I_1$
+is in $A$. In the first case $U$ requires $80\le56$ and in the second
+$60\ge84$. Thus $i=j$. By complementing the nominal assignment we may
+take $X=0$ for this check. If $0<Y<10$, necessarily $k=1$ since
+$k=0$ would require $20Y\le10Y$. Any remaining block outside $B$
+in core 1 has $x\ge4$ and would require $80\le7Y$, impossible.
+This leaves only whole nominal cores.
+
+If all ordinary vertices are in the same part, the opposite part has
+size $s\le R+2$. An ordinary vertex of $U$ has inside fraction at
+most $(7M+R)/(20M-3)<1/2$. In the opposite part it sees everyone
+except possibly $z,u$. If that part is $A$, or has size at least four,
+its outside fraction is at least $1/2$. If the opposite part is $B$
+of size two it sees $y$, again enough. For $B$ of size three the
+only remaining problem is $B=\{y,z,u\}$. An ordinary vertex of $P_0$
+then sees two out of three, but has inside fraction at most
+$(10M+R)/(20M-3)<2/3$. This excludes all these cases.
+When the nominal cores are opposite, either exceptional vertex on the
+wrong side has at most $R$ neighbors there and at least $7M-1$ across,
+with both sizes between $10M-2$ and $10M+R+2$. Thus both follow their
+cores.
+
+Finally apply the reversed inequality to the nonneighbors of $y$.
+With $\epsilon=1$ for $u\in B$ and $-1$ otherwise, it gives
+\[
+ \epsilon\le \frac{8M+1}{n}(D-1).
+\]
+The fraction is strictly between $1/3$ and one. Since $D$ is even,
+$D\le-2$ is impossible, and $D\le2$ forces $\epsilon=-1$.
+\end{proof}
+
+\section{From the size difference to a clique}
+\begin{lemma}
+Each module is monochromatic, exactly half lie in $B$, and $D\in\{0,2\}$.
+\end{lemma}
+\begin{proof}
+The $L-1$ nonports of a module are true twins with a proper closed
+neighborhood. Let $\Delta$ be the total number of nonports in $B$
+minus that in $A$. Since $m$ is even, a nonzero $\Delta$ has magnitude
+at least $2(L-1)$. The cores cancel and $y,z,w$ contribute $+1$, so
+$|D-1-\Delta|\le m+g$. Thus $\Delta<0$ contradicts $D\ge0$.
+If $\Delta>0$, take a nonport in $B$. The contributions of $P$
+and of $w,y$ cancel in its $h$, leaving $h\le L-1$. But
+\[
+ h\ge p(D-1)>\tfrac{11}{20}\big(2(L-1)-m-g\big)>L-1.
+\]
+Consequently $\Delta=0$ and $D\le1+m+g$. A port in $B$ separated
+from its nonports would have $h\le -(L-1)+g<-1$; a separated port
+in $A$ would have $h\ge L-1-g>D+1$. Both contradict
+\eqref{sign}. Hence the modules cancel exactly.
+
+If $D\ge4$, no control can be in $B$: its $h$ is either $1$ or $-1$,
+whereas $p(D-1)>1$. Even putting all counting vertices in $B$ gives
+$D\le1-t+f<1$. This proves the lemma.
+\end{proof}
+
+By Lemma~\ref{cores}, $v\in B$ and $u\in A$ now.
+Let $J$ be the set of indices of modules in $B$, let $e=|E(H[J])|$,
+and write $\sigma_i=1$ on $J$ and $-1$ elsewhere. For a gate the
+necessary and sufficient local test for placement in $B$ at these
+sizes is $h\ge1$, because $h$ is odd and $-1<p(D-1)<1$.
+For controls, edge gates and constants the respective values of $h$ are
+\[
+ \sigma_i,\qquad \sigma_i+\sigma_j-1,\qquad
+ \operatorname{sgn}(c).
+\]
+The edge gate can thus be in $B$ only for an edge internal to $J$.
+The controls contribute at most zero to $D$, the edge gates at most
+$4e-2E$, and the constants at most $c$. We get
+\begin{equation}\label{score}
+ 0\le D\le 1+4e-2E+c=2+4(e-T).
+\end{equation}
+Since $|J|=m/2$, this implies $e=T$ and $J$ is a clique.
+When $D=0$, a positive $h$ also rules out placement in $A$ by
+\eqref{sign}. All upper bounds would then be equalities, giving
+$0=2$. Thus actually $D=2$.
+
+Conversely, take a clique $J$ of size $m/2$. Put core 0 and $w$ in
+$A$, core 1 and $y,z$ in $B$, and the modules indexed by $J$ in
+$B$, the rest in $A$. Put gates with positive $h$ in $B$ and all
+others in $A$. These signs do not depend on other gates. The count in
+\eqref{score} is exact, giving $D=2$. All gates satisfy \eqref{sign}.
+Each module vertex has a surplus toward its own part of at least
+$L-1-g$, more than sufficient. Each core vertex sees at least $7M-1$
+inside and at most $R$ outside, so also passes. The complement test at
+$y$ holds since $\epsilon=-1$; $w$ has inside fraction one and the
+leaf sees $y$ inside. Both sizes exceed one. This proves sufficiency.
+A partition certificate is checked by integer products in polynomial
+time, completing the proof of the theorem.
+
+\section{Forcing any fixed number of communities}
+\begin{theorem}
+For every fixed integer $k\ge2$, recognizing a $k$-community is
+NP-complete, even for connected finite simple graphs.
+\end{theorem}
+\begin{proof}
+The two-group result above suffices for $k=2$. Fix $k>2$ and start
+with a connected instance $G$ of that result on $N\ge4$ vertices.
+Add $k-2$ new centers, each adjacent to every original vertex and to
+$N^2$ private leaves. Add no other edges. In particular the centers
+are pairwise nonadjacent. This preserves connectivity and costs
+$O(kN^2)$ vertices and edges.
+
+From a valid bipartition retain both original groups and give each
+center its own group with its private leaves. The new vertices have
+internal fraction one. Each original vertex has an internal neighbor:
+otherwise connectivity gives it an external neighbor, violating the
+original test. Thus its internal fraction is at least $1/(N-1)$,
+whereas its fraction in each new group is only $1/(N^2+1)$.
+
+Conversely, in a valid $k$-partition each leaf must be with its center;
+otherwise it has internal fraction zero and a positive external one.
+At least two groups contain no center, and each such group consists
+only of original vertices. Every center sees everyone in any such
+group, so its internal fraction must be one. No two centers can
+therefore share a group. Exactly two center-free groups remain.
+
+Suppose some original vertex lies in a center group. Connectivity of
+$G$ gives an original edge from the union of the center groups to its
+complement. Its endpoint in a center group sees at most $N$ vertices
+there (one center and at most $N-1$ originals) among at least $N^2+1$
+other members. Its fraction in the center-free group across that
+edge is at least $1/N$. But $N/(N^2+1)<1/N$, a contradiction.
+Consequently all original vertices lie in the two center-free groups.
+Their mutual comparisons are exactly those in $G$, so restriction
+gives a valid bipartition. The certificate is checked by integer
+cross multiplication for every vertex and every other group.
+\end{proof}
+
+\section{Checks and limits}
+A gate with $h=1$ at $D=2$ may also be satisfied in $A$:
+$1\le3p$. Treating the gates as forced Boolean outputs would therefore
+be unsound. The upper bound suffices. The two copies of each edge
+leave a deficit of four for a single missing edge, larger than the
+two-unit slack from allowing $D=0$. In the core argument it is
+important not to discard a small part when the leading counts vanish;
+the separate check with $U$ and $P_0$ handles exactly that possibility.
+
+The accompanying Lean file \texttt{Key.lean} checks local arithmetic,
+the rounding of the core comparisons, the five-block implication,
+the score argument and the local inequalities for adding centers,
+not the graph construction or the complexity
+theorem as a whole. In particular, \texttt{exactCounts} takes the
+gate-count bounds and the no-defection condition at $D=0$ as hypotheses
+and concludes $D=2$ and $e=T$. The derivation of these hypotheses from
+the graph is on paper. The accompanying
+integer regression uses weighted classes of indistinguishable vertices.
+It is a check of examples, not a proof of necessity. The theorem concerns
+the ratio with the vertex excluded from its own denominator; it does
+not transfer automatically to other definitions of community.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{telle} J.~A. Telle, $k$-Community, \S4.4, p.~122, in
+M.~Chudnovsky et al., \emph{Vertex Partitioning in Graphs: From Structure
+to Algorithms} (Dagstuhl Seminar 22481), Dagstuhl Reports 12(11),
+109--123 (2022 issue, published 2023). \doi{10.4230/DagRep.12.11.109}.
+\bibitem{bcp} C.~Bazgan, J.~Chlebikova and T.~Pontoizeau,
+Structural and algorithmic properties of 2-community structures,
+Algorithmica 80 (2018), 1890--1908. \doi{10.1007/s00453-017-0283-7}.
+\bibitem{bcd} C.~Bazgan, J.~Chleb\'ikov\'a and C.~Dallard,
+Graphs without a partition into two proportionally dense subgraphs,
+Information Processing Letters 155 (2020), 105877.
+\doi{10.1016/j.ipl.2019.105877}.
+\bibitem{bdrs} N.~Baghirova, C.~Dallard, B.~Ries and D.~Schindl,
+Finding $k$-community structures in special graph classes,
+Discrete Applied Mathematics 359 (2024), 159--175.
+\doi{10.1016/j.dam.2024.07.033}.
+\bibitem{karp} R.~M. Karp, Reducibility among combinatorial problems,
+in R.~E. Miller and J.~W. Thatcher (eds.), \emph{Complexity of Computer
+Computations}, Plenum, 1972, 85--103.
+\end{thebibliography}
+\end{document}
